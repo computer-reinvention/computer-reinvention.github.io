@@ -511,40 +511,44 @@ $ magi-update          <span class="tok-dim"># pull, re-link, reload Hyprland + 
         <div class="section__head">
           <h2>What changed <em>in the orchestrator</em>.</h2>
           <p>
-            December 2026 brought a faster default path, a measured router,
-            and a quieter shell agent. The orchestration layer stays the
-            same: one agent in tmux, a ledger, and a bus that waits until
-            the agent is idle.
+            The orchestration layer stays the same: one agent in tmux, a
+            ledger, and a bus that waits until the agent is idle. mAGI
+            stays agent neutral, with the event bus and ledger built in.
+            Ash is a separate, optional shell agent, not part of mAGI or
+            its defaults. The panels below about a router and foreground
+            output describe ash itself.
           </p>
         </div>
         <div class="grid grid--3">
           <div class="panel panel--min">
-            <h3><code>orch spawn</code> defaults to ash</h3>
+            <h3>Agent neutral</h3>
             <p>
-              Bounded tasks go to an ash shell agent. Heavy implementation
-              stays on opencode with <code>--type opencode</code>. Briefs
-              are typed as plain prompts, so the router sees the real
-              request and its mistakes remain visible.
+              The orchestrator starts whichever agent you pick in PILOT
+              SETUP: opencode, Claude Code, Codex, Gemini CLI or a custom
+              command. <code>orch spawn</code> does not default to ash.
+              mAGI packages no agent; the event bus and ledger are built
+              in, and ash is a separate optional shell agent.
             </p>
           </div>
           <div class="panel panel--min">
-            <h3>A measured router</h3>
+            <h3>Ash: a measured router</h3>
             <p>
-              The packaged <code>ash-route</code> was retrained on a
-              published, session-disjoint blind split. It reports zero
-              false negatives and zero false positives on 4875 honest
-              blind lines. The excluded trivia and documentation prose
-              are listed in the report.
+              In the separate ash shell agent, the <code>ash-route</code>
+              router was retrained on a published, session-disjoint blind
+              split. It reports zero false negatives and zero false
+              positives on 4875 honest blind lines. The excluded trivia
+              and documentation prose are listed in the report.
             </p>
           </div>
           <div class="panel panel--min">
-            <h3>Foreground only</h3>
+            <h3>Ash: foreground only</h3>
             <p>
-              Ash no longer backgrounds commands or promises completion
+              In the separate ash shell agent, commands run in the
+              foreground with no background ids or completion
               notifications, because a shell has none. Replies are
               bounded, internal reasoning stays out of them, and
-              <code>done</code> comes only after verification. The bus
-              window and date-stamped threads carry the state instead.
+              <code>done</code> comes only after verification. In mAGI,
+              the bus window and date-stamped threads carry the state.
             </p>
           </div>
         </div>
