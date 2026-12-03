@@ -506,6 +506,51 @@ $ magi-update          <span class="tok-dim"># pull, re-link, reload Hyprland + 
     </section>
 
     <!-- ────────────────────────────── FOOTER ───────────────────────────── -->
+    <section class="section" id="orchestrator-update">
+      <div class="container">
+        <div class="section__head">
+          <h2>What changed <em>in the orchestrator</em>.</h2>
+          <p>
+            December 2026 brought a faster default path, a measured router,
+            and a quieter shell agent. The orchestration layer stays the
+            same: one agent in tmux, a ledger, and a bus that waits until
+            the agent is idle.
+          </p>
+        </div>
+        <div class="grid grid--3">
+          <div class="panel panel--min">
+            <h3><code>orch spawn</code> defaults to ash</h3>
+            <p>
+              Bounded tasks go to an ash shell agent. Heavy implementation
+              stays on opencode with <code>--type opencode</code>. Briefs
+              are typed as plain prompts, so the router sees the real
+              request and its mistakes remain visible.
+            </p>
+          </div>
+          <div class="panel panel--min">
+            <h3>A measured router</h3>
+            <p>
+              The packaged <code>ash-route</code> was retrained on a
+              published, session-disjoint blind split. It reports zero
+              false negatives and zero false positives on 4875 honest
+              blind lines. The excluded trivia and documentation prose
+              are listed in the report.
+            </p>
+          </div>
+          <div class="panel panel--min">
+            <h3>Foreground only</h3>
+            <p>
+              Ash no longer backgrounds commands or promises completion
+              notifications, because a shell has none. Replies are
+              bounded, internal reasoning stays out of them, and
+              <code>done</code> comes only after verification. The bus
+              window and date-stamped threads carry the state instead.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <footer class="footer">
       <div class="container footer__inner">
         <div>
