@@ -3,139 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ash is zsh with an embedded agent inside. One C binary, local routing, a minimal agentic loop, and unrestricted shell access because it is the shell.">
+<meta name="description" content="ash is zsh with an embedded agent inside. One C binary, local routing, a minimal agentic loop.">
 <title>ash - the shell is the agent</title>
 <style>
   :root{
-    --bg:#080b0f;
-    --panel:#0d1218;
-    --panel-2:#101820;
-    --line:#1d2833;
-    --line-2:#2b3a49;
-    --ink:#e9edf1;
-    --dim:#9aa4ae;
-    --faint:#626c76;
-    --green:#8fbfa1;
-    --green-dim:rgba(143,191,161,.07);
-    --amber:#c2a870;
-    --amber-dim:rgba(194,168,112,.07);
+    --bg:#000;
+    --panel:#080c09;
+    --line:#1d2a20;
+    --ink:#f2f6f3;
+    --dim:#98a49b;
+    --faint:#5d6a60;
+    --green:#00ff6a;
     --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    background:var(--bg);color:var(--ink);font-family:var(--sans);
-    line-height:1.65;-webkit-font-smoothing:antialiased;
-  }
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}
   a{color:var(--green);text-decoration:none}
   a:hover{text-decoration:underline}
   code,pre{font-family:var(--mono)}
-  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
-  .mono{
-    font-family:var(--mono);font-size:11px;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--faint);
-  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+  .mono{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+  .green{color:var(--green)}
 
-  header.crumb{
-    border-bottom:1px solid var(--line);padding:14px 0;
-  }
-  header.crumb .wrap{display:flex;gap:9px;align-items:center}
-  header.crumb a,header.crumb span{
-    font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
-  }
+  header.crumb{border-bottom:1px solid var(--line);padding:14px 0}
+  header.crumb .wrap{display:flex;gap:9px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
   header.crumb a{color:var(--dim)}
-  header.crumb a:hover{color:var(--green);text-decoration:none}
   header.crumb .sep{color:var(--faint)}
   header.crumb .here{color:var(--green)}
 
-  .hero{padding:78px 0 48px;border-bottom:1px solid var(--line)}
-  .hero h1{
-    font-family:var(--mono);font-weight:700;letter-spacing:-.06em;
-    font-size:clamp(64px,12vw,128px);line-height:.9;
-  }
-  .hero h1 span{color:var(--faint)}
-  .tagline{
-    margin-top:24px;font-family:var(--mono);
-    font-size:clamp(15px,2.4vw,19px);color:var(--dim);
-  }
-  .sub{margin-top:18px;max-width:680px;color:var(--dim);font-size:17px}
+  .hero{padding:84px 0 44px;border-bottom:1px solid var(--line)}
+  .hero h1{font-family:var(--mono);font-size:clamp(72px,14vw,150px);line-height:.82;letter-spacing:-.08em}
+  .hero h1 span{color:var(--green)}
+  .tagline{margin-top:26px;font-family:var(--mono);font-size:clamp(14px,2.2vw,18px);color:var(--dim)}
+  .sub{margin-top:18px;max-width:620px;color:var(--dim);font-size:16px}
   .sub strong{color:var(--ink)}
-  .cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
-  .btn{
-    display:inline-block;padding:11px 20px;border:1px solid var(--line-2);
-    font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
-    color:var(--ink);
-  }
-  .btn:hover{text-decoration:none;border-color:var(--green);color:var(--green)}
-  .btn.primary{background:var(--green-dim);border-color:var(--green);color:var(--green)}
+  .cta{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}
+  .btn{border:1px solid var(--line);padding:10px 18px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+  .btn:hover{border-color:var(--green);color:var(--green);text-decoration:none}
+  .btn.primary{border-color:var(--green);color:var(--green)}
 
-  section{padding:56px 0;border-bottom:1px solid var(--line)}
-  .sec-head h2{
-    margin-top:9px;font-size:clamp(24px,4vw,34px);letter-spacing:-.01em;
-  }
-  .sec-head p{margin-top:10px;color:var(--dim);max-width:680px}
+  section{padding:48px 0;border-bottom:1px solid var(--line)}
+  .sec-head h2{margin-top:8px;font-size:clamp(22px,4vw,30px);letter-spacing:-.01em}
+  .sec-head p{margin-top:8px;color:var(--dim);max-width:620px;font-size:15px}
 
-  pre.term{
-    margin-top:26px;background:var(--panel);border:1px solid var(--line-2);
-    padding:22px;overflow-x:auto;font-size:13px;line-height:1.7;color:var(--dim);
-  }
-  pre.term .cmd{color:var(--green)}
-  pre.term .out{color:var(--amber)}
-  pre.term .cap{
-    display:block;margin-bottom:14px;font-size:10px;letter-spacing:.22em;
-    text-transform:uppercase;color:var(--faint);
-  }
+  pre.term{margin-top:20px;background:var(--panel);border:1px solid var(--line);padding:18px;overflow-x:auto;font-size:13px;line-height:1.7;color:var(--dim)}
+  pre.term .c{color:var(--green)}
+  pre.term .o{color:var(--ink)}
 
-  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:28px}
-  .fact{background:var(--panel);padding:22px 20px}
-  .fact b{
-    display:block;font-family:var(--mono);font-size:24px;color:var(--ink);
-    letter-spacing:-.03em;
-  }
-  .fact span{display:block;margin-top:6px;font-size:13px;color:var(--dim)}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:22px}
+  .fact{background:var(--panel);padding:18px}
+  .fact b{display:block;font-family:var(--mono);font-size:22px;color:var(--green);letter-spacing:-.03em}
+  .fact span{display:block;margin-top:5px;font-size:12px;color:var(--dim)}
 
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:26px}
-  .box{border:1px solid var(--line);background:var(--panel);padding:24px 20px}
-  .box h3{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
-  .box p{font-size:14px;color:var(--dim)}
-  .box p + p{margin-top:10px}
-  .box strong{color:var(--ink)}
-
-  ul.list{list-style:none;margin-top:20px}
-  ul.list li{
-    padding:9px 0 9px 22px;position:relative;color:var(--dim);font-size:15px;
-  }
+  ul.list{list-style:none;margin-top:18px}
+  ul.list li{padding:7px 0 7px 22px;position:relative;color:var(--dim);font-size:14px}
   ul.list li::before{content:">";position:absolute;left:0;color:var(--green);font-family:var(--mono)}
   ul.list li strong{color:var(--ink)}
 
-  .limits{margin-top:20px;font-size:14px;color:var(--dim)}
-  .limits p + p{margin-top:8px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);margin-top:20px}
+  .box{background:var(--panel);padding:20px}
+  .box h3{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+  .box p{font-size:14px;color:var(--dim)}
+  .box p + p{margin-top:8px}
 
-  pre.code{
-    margin-top:22px;background:var(--panel);border:1px solid var(--line);
-    padding:20px;overflow-x:auto;font-size:13px;line-height:1.7;color:var(--dim);
-  }
-  pre.code .k{color:var(--amber)}
-  pre.code .s{color:var(--green)}
+  pre.code{margin-top:18px;background:var(--panel);border:1px solid var(--line);padding:18px;overflow-x:auto;font-size:13px;line-height:1.7;color:var(--dim)}
+  pre.code .k{color:var(--green)}
 
-  footer{padding:34px 0 52px;color:var(--faint);font-size:13px}
-  footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-  footer a{color:var(--dim)}
+  .edges{margin-top:16px;font-size:14px;color:var(--dim)}
+  .edges p + p{margin-top:6px}
 
-  @media(max-width:680px){
-    .facts{grid-template-columns:1fr}
-    .cols{grid-template-columns:1fr}
-    .hero{padding:56px 0 36px}
-  }
+  footer{padding:28px 0 44px;color:var(--faint);font-size:12px}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+  @media(max-width:680px){.facts,.cols{grid-template-columns:1fr}.hero{padding:58px 0 34px}}
 </style>
 </head>
 <body>
 
 <header class="crumb">
   <div class="wrap">
-    <a href="/">computer reinvention</a>
-    <span class="sep">/</span>
-    <span class="here">ash</span>
+    <a href="/">computer reinvention</a><span class="sep">/</span><span class="here">ash</span>
   </div>
 </header>
 
@@ -144,93 +92,75 @@
     <p class="mono">est. 2026 · one binary</p>
     <h1>ash<span>.</span></h1>
     <p class="tagline">zsh with an embedded agent inside</p>
-    <p class="sub">
-      <strong>The shell is the agent.</strong> Make ash your default shell and a
-      coding agent is always there. It gets unrestricted access to your shell
-      because it is the shell. Commands stay commands. Questions become one
-      bounded provider call. No app, no handoff, no second process.
-    </p>
+    <p class="sub"><strong>The shell is the agent.</strong> Make ash your default shell. Commands run. Questions make one bounded provider call. No app, no handoff, no second process. Unrestricted access because it is the shell.</p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/pankajgarkoti/ash">github</a>
       <a class="btn" href="https://pankajgarkoti.github.io/blog-ash">blog</a>
-      <a class="btn" href="https://github.com/pankajgarkoti/ash/releases/tag/v0.1.1-beta">beta release</a>
+      <a class="btn" href="https://github.com/pankajgarkoti/ash/releases/tag/v0.1.1-beta">beta</a>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="sec-head">
-      <p class="mono">01 · one prompt</p>
-      <h2>Commands and questions in the same surface.</h2>
-      <p>No mode switch. The router decides locally. The model never sees keystrokes.</p>
-    </div>
-    <pre class="term"><span class="cap">a real drive</span>[ ledger ] &gt; make test
-<span class="out">FAIL: output does not match expected</span>
+    <p class="mono">01 · one prompt</p>
+    <h2>Commands and questions in the same surface.</h2>
+    <pre class="term">[ ledger ] &gt; make test
+<span class="o">FAIL: output does not match expected</span>
 
 [ ledger ] &gt; the build is red, find out why and fix it
-<span class="cmd">&gt; pwd; git status --short; make test</span>
-<span class="cmd">&gt; python3 - &lt;&lt;'PY'</span>
-<span class="cmd">... patch the source ...</span>
-<span class="cmd">&gt; make test</span>
-<span class="out">PASS: 4 assertions, total 56</span>
+<span class="c">&gt; pwd; git status --short; make test</span>
+<span class="c">&gt; python3 - &lt;&lt;'PY' ... patch ... PY</span>
+<span class="c">&gt; make test</span>
+<span class="o">PASS: 4 assertions, total 56</span>
 
-<span class="out">Fixed the header include, the long long accumulator and the total loop.</span></pre>
+<span class="o">Fixed the header include, the accumulator and the total loop.</span></pre>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="sec-head">
-      <p class="mono">02 · the shape</p>
-      <h2>Maximum power to weight ratio.</h2>
-      <p>A tiny shift in perspective gives ash more reach than a separate harness: it does not ask a shell for access, it is one.</p>
-    </div>
+    <p class="mono">02 · shape</p>
+    <h2>Maximum power to weight ratio.</h2>
     <div class="facts">
-      <div class="fact"><b>3.3 MB</b><span>one stripped C binary, router weights compiled in</span></div>
-      <div class="fact"><b>0.04 ms</b><span>p99 local routing on the classical path</span></div>
-      <div class="fact"><b>~10 MB</b><span>peak RSS, no Python or Node at runtime</span></div>
-      <div class="fact"><b>99.8%</b><span>wire prefix reuse by turn five in a real session</span></div>
-      <div class="fact"><b>500</b><span>hard cap when turns are bounded explicitly</span></div>
-      <div class="fact"><b>48</b><span>prior elements in the bounded context window</span></div>
+      <div class="fact"><b>3.3 MB</b><span>one stripped C binary</span></div>
+      <div class="fact"><b>0.04 ms</b><span>p99 local routing</span></div>
+      <div class="fact"><b>~10 MB</b><span>peak RSS, no Python</span></div>
+      <div class="fact"><b>99.8%</b><span>prefix reuse by turn five</span></div>
+      <div class="fact"><b>48</b><span>elements in the prior window</span></div>
+      <div class="fact"><b>500</b><span>hard cap when turns are bounded</span></div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="sec-head">
-      <p class="mono">03 · capabilities</p>
-      <h2>What it does with that access.</h2>
-    </div>
+    <p class="mono">03 · capability</p>
+    <h2>What it does.</h2>
     <ul class="list">
-      <li><strong>Edits and tests.</strong> Multi-file edits, compile and test loops from real output, plain English commits.</li>
-      <li><strong>Long work.</strong> No numeric turn ceiling by default. Output, transcript and context stay bounded.</li>
-      <li><strong>Images.</strong> Attachments reach the transcript and both provider wires as real media parts.</li>
-      <li><strong>Background jobs.</strong> A long command gets an id, PID and output file. The prompt returns while it runs and the completion arrives later.</li>
-      <li><strong>Instructions.</strong> AGENTS.override.md, AGENTS.md and CLAUDE.md from global scope through parent directories to current. Nested files found from paths in executed commands.</li>
-      <li><strong>Skills.</strong> SKILL.md files found and read through the shell, no harness skill tool needed.</li>
-      <li><strong>Always a final answer.</strong> A turn that runs a tool gets one more bounded pass so the result is stated, not buried.</li>
+      <li><strong>Edits.</strong> Multi-file changes, test loops, plain English commits.</li>
+      <li><strong>Long work.</strong> No numeric turn ceiling. Bounded history.</li>
+      <li><strong>Images.</strong> Media parts on both provider wires.</li>
+      <li><strong>Background jobs.</strong> Id, output file, completion on the next turn.</li>
+      <li><strong>Instructions.</strong> AGENTS.md and CLAUDE.md, global to current, nested discovery.</li>
+      <li><strong>Skills.</strong> SKILL.md read through the shell.</li>
+      <li><strong>Final reply.</strong> A tool call always gets one more pass.</li>
     </ul>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="sec-head">
-      <p class="mono">04 · mechanism</p>
-      <h2>Small enough to explain.</h2>
-    </div>
+    <p class="mono">04 · mechanism</p>
+    <h2>Small enough to explain.</h2>
     <div class="cols">
       <div class="box">
         <h3>The loop</h3>
-        <p>The provider gets a messages array: system prompt, standing instructions, earlier turns, tool results, the new question. Elements are appended, never rewritten, so the prefix stays byte-identical and caching can hit.</p>
-        <p>The model answers in four tags. <strong>reply</strong> is shown. <strong>propose</strong> runs byte for byte in <code>/bin/sh</code>. <strong>state</strong> is logged. <strong>done</strong> stops, except after a tool call.</p>
+        <p>Append-only messages array. Four tags: reply shows, propose runs byte for byte, state logs, done stops after a final pass when tools ran.</p>
       </div>
       <div class="box">
         <h3>The authority</h3>
-        <p>No policy layer, allowlist, confirmation tier or keyword request classification. Every proposal runs at every level. <code>ASH_AGENT_ENABLED</code> is the only opt in.</p>
-        <p>Failed provider calls get bounded recovery in the same turn. Background completions are injected into the next turn. Nothing is dropped.</p>
+        <p>No policy layer, allowlist, confirmation or keyword request classification. Every proposal runs at every level. ASH_AGENT_ENABLED is the opt in.</p>
       </div>
     </div>
   </div>
@@ -238,36 +168,30 @@
 
 <section>
   <div class="wrap">
-    <div class="sec-head">
-      <p class="mono">05 · quickstart</p>
-      <h2>Make it your shell.</h2>
-    </div>
-    <pre class="code"><span class="cap">build</span>./configure &amp;&amp; make
+    <p class="mono">05 · quickstart</p>
+    <h2>Make it your shell.</h2>
+    <pre class="code">./configure &amp;&amp; make
 ./Src/zsh -i
 
-<span class="cap">~/.ashrc</span><span class="k">ash_provider</span> "opencode"
-<span class="k">ash_model</span> "opencode-go/hy4-flash#high"
-<span class="k">ash_level</span> L1
+<span class="k">~/.ashrc</span>
+ash_provider "opencode"
+ash_model "opencode-go/hy4-flash#high"
+ash_level L1
 
-<span class="cap">~/.zshrc</span><span class="k">export</span> <span class="s">ASH_AGENT_ENABLED</span>=1
+<span class="k">~/.zshrc</span>
+export ASH_AGENT_ENABLED=1
 source /path/to/ash/ash/ash.zsh</pre>
-    <p class="limits">
-      Then type a command. Then ask a question.
-    </p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="sec-head">
-      <p class="mono">06 · edges</p>
-      <h2>The honest shape of it.</h2>
-    </div>
-    <div class="limits">
-      <p>The router is English only. There is no MCP, LSP, TUI or tool registry.</p>
-      <p>Every proposal runs, including destructive ones. The shell is yours and ash treats it that way.</p>
-      <p>Model vision was not tested. Image input is proven at transcript and wire level.</p>
-      <p>The beta is opt in. Your shell changes when you decide it should.</p>
+    <p class="mono">06 · edges</p>
+    <h2>The shape of it.</h2>
+    <div class="edges">
+      <p>English-only router. No MCP, LSP, TUI or tool registry.</p>
+      <p>Every proposal runs, including destructive ones.</p>
+      <p>Model vision untested. Beta is opt in.</p>
     </div>
   </div>
 </section>
