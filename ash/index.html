@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ash is zsh with an embedded agent inside. One C binary, local routing, a minimal agentic loop.">
+<meta name="description" content="ash is your shell with an agent inside. Not an agent with a shell. Make ash your default shell.">
 <title>ash - the shell is the agent</title>
 <style>
   :root{
@@ -24,7 +24,6 @@
   code,pre{font-family:var(--mono)}
   .wrap{max-width:920px;margin:0 auto;padding:0 24px}
   .mono{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
-  .green{color:var(--green)}
 
   header.crumb{border-bottom:1px solid var(--line);padding:14px 0}
   header.crumb .wrap{display:flex;gap:9px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
@@ -35,8 +34,8 @@
   .hero{padding:84px 0 44px;border-bottom:1px solid var(--line)}
   .hero h1{font-family:var(--mono);font-size:clamp(72px,14vw,150px);line-height:.82;letter-spacing:-.08em}
   .hero h1 span{color:var(--green)}
-  .tagline{margin-top:26px;font-family:var(--mono);font-size:clamp(14px,2.2vw,18px);color:var(--dim)}
-  .sub{margin-top:18px;max-width:620px;color:var(--dim);font-size:16px}
+  .tagline{margin-top:26px;font-family:var(--mono);font-size:clamp(14px,2.2vw,18px);color:var(--green)}
+  .sub{margin-top:18px;max-width:660px;color:var(--dim);font-size:17px}
   .sub strong{color:var(--ink)}
   .cta{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}
   .btn{border:1px solid var(--line);padding:10px 18px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
@@ -45,27 +44,22 @@
 
   section{padding:48px 0;border-bottom:1px solid var(--line)}
   .sec-head h2{margin-top:8px;font-size:clamp(22px,4vw,30px);letter-spacing:-.01em}
-  .sec-head p{margin-top:8px;color:var(--dim);max-width:620px;font-size:15px}
+  .sec-head p{margin-top:8px;color:var(--dim);max-width:660px;font-size:15px}
 
   pre.term{margin-top:20px;background:var(--panel);border:1px solid var(--line);padding:18px;overflow-x:auto;font-size:13px;line-height:1.7;color:var(--dim)}
   pre.term .c{color:var(--green)}
   pre.term .o{color:var(--ink)}
 
+  .claims{margin-top:22px;border-top:1px solid var(--line)}
+  .claim{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .claim b{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+  .claim p{color:var(--dim);font-size:15px}
+  .claim p strong{color:var(--ink)}
+
   .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:22px}
   .fact{background:var(--panel);padding:18px}
   .fact b{display:block;font-family:var(--mono);font-size:22px;color:var(--green);letter-spacing:-.03em}
   .fact span{display:block;margin-top:5px;font-size:12px;color:var(--dim)}
-
-  ul.list{list-style:none;margin-top:18px}
-  ul.list li{padding:7px 0 7px 22px;position:relative;color:var(--dim);font-size:14px}
-  ul.list li::before{content:">";position:absolute;left:0;color:var(--green);font-family:var(--mono)}
-  ul.list li strong{color:var(--ink)}
-
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);margin-top:20px}
-  .box{background:var(--panel);padding:20px}
-  .box h3{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
-  .box p{font-size:14px;color:var(--dim)}
-  .box p + p{margin-top:8px}
 
   pre.code{margin-top:18px;background:var(--panel);border:1px solid var(--line);padding:18px;overflow-x:auto;font-size:13px;line-height:1.7;color:var(--dim)}
   pre.code .k{color:var(--green)}
@@ -76,7 +70,7 @@
   footer{padding:28px 0 44px;color:var(--faint);font-size:12px}
   footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 
-  @media(max-width:680px){.facts,.cols{grid-template-columns:1fr}.hero{padding:58px 0 34px}}
+  @media(max-width:680px){.facts{grid-template-columns:1fr}.claim{grid-template-columns:1fr;gap:6px}.hero{padding:58px 0 34px}}
 </style>
 </head>
 <body>
@@ -91,8 +85,13 @@
   <div class="wrap">
     <p class="mono">est. 2026 · one binary</p>
     <h1>ash<span>.</span></h1>
-    <p class="tagline">zsh with an embedded agent inside</p>
-    <p class="sub"><strong>The shell is the agent.</strong> Make ash your default shell. Commands run. Questions make one bounded provider call. No app, no handoff, no second process. Unrestricted access because it is the shell.</p>
+    <p class="tagline">the shell is the agent</p>
+    <p class="sub">
+      Not an agent with a shell. ash is your shell with an agent inside. It
+      already has your working directory, your keys, your history, your pipes,
+      your permissions and every command you know. There is no seam to cross.
+      Make ash your default shell and the agent is there before you ask for it.
+    </p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/pankajgarkoti/ash">github</a>
       <a class="btn" href="https://pankajgarkoti.github.io/blog-ash">blog</a>
@@ -103,8 +102,9 @@
 
 <section>
   <div class="wrap">
-    <p class="mono">01 · one prompt</p>
-    <h2>Commands and questions in the same surface.</h2>
+    <p class="mono">01 · the shift</p>
+    <h2>One prompt. No handoff.</h2>
+    <p>A command runs. A question goes to a model only when a tiny local router says so. Same line, same shell, same session.</p>
     <pre class="term">[ ledger ] &gt; make test
 <span class="o">FAIL: output does not match expected</span>
 
@@ -120,8 +120,33 @@
 
 <section>
   <div class="wrap">
-    <p class="mono">02 · shape</p>
-    <h2>Maximum power to weight ratio.</h2>
+    <p class="mono">02 · what that means</p>
+    <h2>The agent has the whole machine.</h2>
+    <div class="claims">
+      <div class="claim">
+        <b>It is the shell</b>
+        <p><strong>No granted access.</strong> No tool registry, no permission bridge, no second process. It runs where you run.</p>
+      </div>
+      <div class="claim">
+        <b>It sees the truth</b>
+        <p>Real exit codes, real files, real output. The shell is the source of truth, not a transcript of it.</p>
+      </div>
+      <div class="claim">
+        <b>It stays with you</b>
+        <p>Questions and commands share one prompt. You never leave the shell to ask, then come back to act.</p>
+      </div>
+      <div class="claim">
+        <b>It finishes</b>
+        <p>Long commands become background jobs with an id and an output file. Completion arrives on the next turn. A tool call always gets a final reply.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="mono">03 · footprint</p>
+    <h2>All of that, almost nothing.</h2>
     <div class="facts">
       <div class="fact"><b>3.3 MB</b><span>one stripped C binary</span></div>
       <div class="fact"><b>0.04 ms</b><span>p99 local routing</span></div>
@@ -135,40 +160,7 @@
 
 <section>
   <div class="wrap">
-    <p class="mono">03 · capability</p>
-    <h2>What it does.</h2>
-    <ul class="list">
-      <li><strong>Edits.</strong> Multi-file changes, test loops, plain English commits.</li>
-      <li><strong>Long work.</strong> No numeric turn ceiling. Bounded history.</li>
-      <li><strong>Images.</strong> Media parts on both provider wires.</li>
-      <li><strong>Background jobs.</strong> Id, output file, completion on the next turn.</li>
-      <li><strong>Instructions.</strong> AGENTS.md and CLAUDE.md, global to current, nested discovery.</li>
-      <li><strong>Skills.</strong> SKILL.md read through the shell.</li>
-      <li><strong>Final reply.</strong> A tool call always gets one more pass.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <p class="mono">04 · mechanism</p>
-    <h2>Small enough to explain.</h2>
-    <div class="cols">
-      <div class="box">
-        <h3>The loop</h3>
-        <p>Append-only messages array. Four tags: reply shows, propose runs byte for byte, state logs, done stops after a final pass when tools ran.</p>
-      </div>
-      <div class="box">
-        <h3>The authority</h3>
-        <p>No policy layer, allowlist, confirmation or keyword request classification. Every proposal runs at every level. ASH_AGENT_ENABLED is the opt in.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <p class="mono">05 · quickstart</p>
+    <p class="mono">04 · quickstart</p>
     <h2>Make it your shell.</h2>
     <pre class="code">./configure &amp;&amp; make
 ./Src/zsh -i
@@ -186,7 +178,7 @@ source /path/to/ash/ash/ash.zsh</pre>
 
 <section>
   <div class="wrap">
-    <p class="mono">06 · edges</p>
+    <p class="mono">05 · edges</p>
     <h2>The shape of it.</h2>
     <div class="edges">
       <p>English-only router. No MCP, LSP, TUI or tool registry.</p>
