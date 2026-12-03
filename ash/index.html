@@ -12,13 +12,13 @@
     --panel-2:#101820;
     --line:#1d2833;
     --line-2:#2b3a49;
-    --ink:#e8eef5;
-    --dim:#93a4b6;
-    --faint:#5f7184;
-    --green:#4ade80;
-    --green-dim:rgba(74,222,128,.12);
-    --amber:#fbbf24;
-    --amber-dim:rgba(251,191,36,.12);
+    --ink:#e9edf1;
+    --dim:#9aa4ae;
+    --faint:#626c76;
+    --green:#8fbfa1;
+    --green-dim:rgba(143,191,161,.07);
+    --amber:#c2a870;
+    --amber-dim:rgba(194,168,112,.07);
     --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   }
@@ -53,10 +53,10 @@
     font-family:var(--mono);font-weight:700;letter-spacing:-.06em;
     font-size:clamp(64px,12vw,128px);line-height:.9;
   }
-  .hero h1 span{color:var(--green)}
+  .hero h1 span{color:var(--faint)}
   .tagline{
     margin-top:24px;font-family:var(--mono);
-    font-size:clamp(15px,2.4vw,19px);color:var(--amber);
+    font-size:clamp(15px,2.4vw,19px);color:var(--dim);
   }
   .sub{margin-top:18px;max-width:680px;color:var(--dim);font-size:17px}
   .sub strong{color:var(--ink)}
@@ -89,14 +89,14 @@
   .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:28px}
   .fact{background:var(--panel);padding:22px 20px}
   .fact b{
-    display:block;font-family:var(--mono);font-size:24px;color:var(--green);
+    display:block;font-family:var(--mono);font-size:24px;color:var(--ink);
     letter-spacing:-.03em;
   }
   .fact span{display:block;margin-top:6px;font-size:13px;color:var(--dim)}
 
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:26px}
   .box{border:1px solid var(--line);background:var(--panel);padding:24px 20px}
-  .box h3{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+  .box h3{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
   .box p{font-size:14px;color:var(--dim)}
   .box p + p{margin-top:10px}
   .box strong{color:var(--ink)}
